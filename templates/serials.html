@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serials</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <h1>Serials</h1>
+    <form action="{{ url_for('add_serial') }}" method="POST">
+        <input type="text" name="title" placeholder="Title" required>
+        <input type="text" name="description" placeholder="Description" required>
+        <input type="date" name="release_date" required>
+        <input type="number" step="0.1" name="rating" placeholder="Rating (0-10)" required>
+        <button type="submit">Add Serial</button>
+    </form>
+
+    <h1>Поиск сериалов</h1>
+    <form action="{{ url_for('serials') }}" method="GET">
+        <input type="text" name="search" placeholder="Search by title">
+        <select name="sort">
+            <option value="">Sort by</option>
+            <option value="title">Title</option>
+            <option value="release_date">Release Date</option>
+            <option value="rating">Rating</option>
+        </select>
+        <button type="submit">Search</button>
+    </form>
+
+    <h2>Serials List</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Release Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for serial in serials %}
+                <tr>
+                    <td>{{ serial.serials_id }}</td>
+                    <td>{{ serial.title }}</td>
+                    <td>{{ serial.description }}</td>
+                    <td>{{ serial.release_date }}</td>
+                    <td>
+                        <form action="{{ url_for('delete_serial', serial_id=serial.serials_id) }}" method="POST" style="display:inline;">
+                            <button type="submit" class="delete">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{{ url_for('index') }}" class="button-link">Back to Home</a>
+</body>
+</html>

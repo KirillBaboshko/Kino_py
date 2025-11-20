@@ -1,0 +1,189 @@
+/* Общие стили */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+.edit {
+    display: inline-block; /* Позволяет использовать отступы и размеры */
+    background-color: #52cc66; /* Цвет фона кнопки */
+    color: white; /* Цвет текста */
+    padding: 10px 15px; /* Отступы внутри кнопки */
+    border-radius: 5px; /* Закругленные углы */
+    text-decoration: none; /* Убираем подчеркивание */
+    font-size: 1em; /* Размер шрифта */
+    transition: background-color 0.3s, transform 0.2s; /* Плавные переходы */
+    width: 100%;
+    padding: 10px 15px;
+}
+
+.edit:hover {
+    background-color: #45a049; /* Темно-зеленый при наведении */
+}
+.button-link {
+    display: inline-block; /* Позволяет использовать отступы и размеры */
+    background-color: #52cc66; /* Цвет фона кнопки */
+    color: white; /* Цвет текста */
+    padding: 10px 15px; /* Отступы внутри кнопки */
+    border-radius: 5px; /* Закругленные углы */
+    text-decoration: none; /* Убираем подчеркивание */
+    font-size: 1em; /* Размер шрифта */
+    transition: background-color 0.3s, transform 0.2s; /* Плавные переходы */
+}
+
+.button-link:hover {
+    background-color: #2980b9; /* Цвет фона при наведении */
+    transform: translateY(-2px); /* Поднятие кнопки при наведении */
+}
+
+h1, h2 {
+    color: #2c3e50;
+    font-size: 2em; /* Увеличенный размер заголовков */
+    margin-bottom: 10px; /* Отступ снизу */
+    padding-left:100px;
+}
+
+/* Стили для навигации */
+nav {
+    background-color: #34495e;
+    padding: 10px; /* Увеличенный отступ */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Тень для навигации */
+    text-align: center; /* Центрирование ссылок в навигации */
+}
+
+nav a {
+    color: #ecf0f1;
+    text-decoration: none;
+    margin: 0 15px; /* Увеличенный отступ между ссылками */
+    font-weight: bold; /* Жирный шрифт для ссылок */
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Стили для главной страницы */
+.home {
+    display: flex; /* Используем flexbox для центрирования */
+    flex-direction: column; /* Вертикальная ориентация */
+    align-items: center; /* Центрирование по горизонтали */
+    margin: 20px; /* Отступы вокруг контейнера */
+}
+
+form {
+    margin: 20px 0; /* Увеличенный отступ */
+    padding: 20px; /* Увеличенный отступ внутри формы */
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Тень для формы */
+    width: 100%; /* Ширина формы */
+    max-width: 500px; /* Максимальная ширина формы */
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+    width: calc(100% - 20px);
+    padding: 10px; /* Увеличенный отступ внутри полей */
+    margin: 10px 0; /* Увеличенный отступ */
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em; /* Увеличенный размер шрифта */
+}
+
+button {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 15px; /* Увеличенные отступы внутри кнопки */
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0
+        transition: background-color 0.3s, transform 0.2s;
+    font-size: 1em; /* Увеличенный размер шрифта */
+    width: 100%; /* Ширина кнопки */
+}
+
+button:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px); /* Меньшее поднятие кнопки при наведении */
+}
+
+button.delete {
+    background-color: #e74c3c;
+}
+
+button.delete:hover {
+    background-color: #c0392b;
+}
+
+/* Стили для таблицы (если они нужны на главной странице) */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0; /* Увеличенный отступ */
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Тень для таблицы */
+}
+
+th, td {
+    padding: 12px; /* Увеличенные отступы в ячейках */
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    font-size: 1em; /* Увеличенный размер шрифта */
+}
+
+th {
+    background-color: #f2f2f2;
+    font-weight: bold; /* Жирный шрифт для заголовков таблицы */
+}
+
+tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Сообщения */
+ul.messages {
+    background-color: #e74c3c;
+    color: white;
+    padding: 10px; /* Увеличенный отступ */
+    border-radius: 4px;
+    font-size: 1em; /* Увеличенный размер шрифта */
+    margin: 10px 0; /* Отступ сверху и снизу */
+    list-style-type: none; /* Убираем маркеры списка */
+}
+
+/* Адаптивные стили для главной страницы */
+@media (max-width: 768px) {
+    h1, h2 {
+        font-size: 1.5em; /* Уменьшенный размер заголовков на мобильных устройствах */
+    }
+
+    nav a {
+        margin: 0 5px; /* Уменьшенный отступ между ссылками на мобильных устройствах */
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+        font-size: 0.9em; /* Уменьшенный размер шрифта на мобильных устройствах */
+    }
+
+    button {
+        font-size: 0.9em; /* Уменьшенный размер шрифта на мобильных устройствах */
+    }
+
+    table {
+        font-size: 0.9em; /* Уменьшенный размер шрифта в таблице на мобильных устройствах */
+    }
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movies</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <h1>Movies</h1>
+
+    <form action="{{ url_for('movies') }}" method="GET">
+        <input type="text" name="title" placeholder="Title">
+        <input type="text" name="description" placeholder="Description">
+        <input type="date" name="release_date_from" placeholder="Release Date From">
+        <input type="date" name="release_date_to" placeholder="Release Date To">
+        <input type="number" step="0.1" name="rating" placeholder="Rating (0-10)">
+        <button type="submit">Filter</button>
+    </form>
+
+    <form action="{{ url_for('add_movie') }}" method="POST">
+        <input type="text" name="title" placeholder="Title" required>
+        <input type="text" name="description" placeholder="Description" required>
+        <input type="date" name="release_date" required>
+        <input type="number" name="duration" placeholder="Duration (minutes)" required>
+        <input type="number" step="0.1" name="rating" placeholder="Rating (0-10)" required>
+        <button type="submit">Add Movie</button>
+    </form>
+
+    <form action="{{ url_for('movies') }}" method="GET">
+        <input type="text" name="search" placeholder="Search by title">
+        <select name="sort">
+            <option value="">Sort by</option>
+            <option value="title">Title</option>
+            <option value="release_date">Release Date</option>
+            <option value="rating">Rating</option>
+        </select>
+        <button type="submit">Search</button>
+    </form>
+
+    <h2>Movie List</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Release Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for movie in movies %}
+                <tr>
+                    <td>{{ movie.movie_id }}</td>
+                    <td>{{ movie.title }}</td>
+                    <td>{{ movie.description }}</td>
+                    <td>{{ movie.release_date }}</td>
+                    <td>
+                        <form action="{{ url_for('delete_movie', movie_id=movie.movie_id) }}" method="POST" style="display:inline;">
+                            <button type="submit" class="delete">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{{ url_for('index') }}" class="button-link">Back to Home</a>
+</body>
+</html>

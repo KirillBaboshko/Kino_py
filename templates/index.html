@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Cinema</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <h1 style="padding-left:550px">Welcome to Online Cinema</h1>
+    <nav>
+        <a href="{{ url_for('movies') }}">Movies</a>
+        <a href="{{ url_for('serials') }}">Serials</a>
+        <a href="{{ url_for('subscriptions') }}">Subscriptions</a>
+        <a href="{{ url_for('reviews') }}">Reviews</a>
+        <a href="{{ url_for('users') }}">Users</a>
+    </nav>
+</body>
+</html>

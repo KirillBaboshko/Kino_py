@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscriptions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <h1>Subscriptions</h1>
+
+    <form action="{{ url_for('subscriptions') }}" method="GET">
+        <input type="text" name="subscription_type" placeholder="Subscription Type">
+        <input type="number" name="user_id" placeholder="User ID">
+        <button type="submit">Filter</button>
+    </form>
+
+    <form action="{{ url_for('add_subscription') }}" method="POST">
+        <input type="number" name="user_id" placeholder="User ID" required>
+        <input type="text" name="subscription_type" placeholder="Subscription Type" required>
+        <button type="submit">Add Subscription</button>
+    </form>
+
+    <form action="{{ url_for('subscriptions') }}" method="GET">
+        <input type="text" name="search" placeholder="Search by subscription type">
+        <select name="sort">
+            <option value="">Sort by</option>
+            <option value="start_date">Start Date</option>
+            <option value="end_date">End Date</option>
+            <option value="status">Status</option>
+        </select>
+        <button type="submit">Search</button>
+    </form>
+
+    <h2>Subscription List</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>User ID</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for subscription in subscriptions %}
+                <tr>
+                    <td>{{ subscription.subscription_id }}</td>
+                    <td>{{ subscription.user_id }}</td>
+                    <td>{{ subscription.subscription_type }}</td>
+                    <td>{{ subscription.status }}</td>
+                    <td>
+                        <form action="{{ url_for('delete_subscription', subscription_id=subscription.subscription_id) }}" method="POST" style="display:inline;">
+                            <button type="submit" class="delete">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{{ url_for('index') }}" class="button-link">Back to Home</a>
+</body>
+</html>
